@@ -700,6 +700,13 @@ function toast(msg, type='') {
 // INIT
 // ═══════════════════════════════════════
 (function(){
+  // Quando embarcado em iframe (CRM), o token vem via URL hash para contornar
+  // bloqueio de localStorage de terceiros em browsers modernos.
+  const hash = window.location.hash;
+  if (hash.startsWith('#ghtoken=')) {
+    token = decodeURIComponent(hash.slice(9));
+    if (token) { showApp().catch(()=>{}); return; }
+  }
   token = localStorage.getItem('gh_token') || '';
   if (token) { document.getElementById('pat').value = token; showApp().catch(()=>{}); }
   document.getElementById('pat').addEventListener('keydown', e => { if(e.key==='Enter') connect(); });
