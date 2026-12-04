@@ -3,12 +3,21 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Admin — Grupo DOISM Links</title>
+  <title>Link Tree — MovvaCRM</title>
   <style>
     :root {
-      --bg:#0d0d0d; --surface:#161616; --surface2:#1f1f1f;
-      --border:rgba(255,255,255,.07); --fg:#f0f0f0; --muted:#707070;
+      --bg:#0f1117; --surface:#1a1d24; --surface2:#22262f;
+      --border:rgba(255,255,255,.07); --fg:#e8eaf0; --muted:#6b7280;
       --accent:#29ABE2; --danger:#e05252; --success:#4ade80; --radius:10px;
+      --shadow:0 4px 24px rgba(0,0,0,.4);
+    }
+    @media (prefers-color-scheme:light) {
+      :root {
+        --bg:#f4f6f9; --surface:#ffffff; --surface2:#f0f2f5;
+        --border:rgba(0,0,0,.08); --fg:#111827; --muted:#6b7280;
+        --accent:#1a90c8; --danger:#dc2626; --success:#16a34a;
+        --shadow:0 4px 24px rgba(0,0,0,.08);
+      }
     }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     body{font-family:system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;font-size:14px;line-height:1.5}
@@ -16,21 +25,34 @@
 
     /* ── Setup ── */
     #screen-setup{min-height:100vh;align-items:center;justify-content:center;flex-direction:column;padding:24px}
-    .setup-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:40px;width:100%;max-width:420px}
-    .brand{display:flex;align-items:center;gap:12px;margin-bottom:32px}
-    .brand h1{font-size:1.3rem;font-weight:700;letter-spacing:-.02em} .brand span{color:var(--accent)}
-    .brand small{display:block;font-size:.7rem;color:var(--muted);font-weight:400}
+    .setup-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:40px;width:100%;max-width:420px;box-shadow:var(--shadow)}
+    .brand{display:flex;flex-direction:column;align-items:center;gap:10px;margin-bottom:32px;text-align:center}
+    .brand-logo{height:44px;width:auto;border-radius:6px;display:block}
+    .brand-logo-light{display:block}
+    .brand-logo-dark{display:none}
+    @media (prefers-color-scheme:dark){
+      .brand-logo-light{display:none}
+      .brand-logo-dark{display:block}
+    }
+    .brand-sub{font-size:.72rem;color:var(--muted);font-weight:500;letter-spacing:.04em;text-transform:uppercase}
 
     /* ── App shell ── */
     #screen-app{flex-direction:row;min-height:100vh}
 
     /* ── Sidebar ── */
     .sidebar{width:240px;flex-shrink:0;background:var(--surface);border-right:1px solid var(--border);display:flex;flex-direction:column;min-height:100vh}
-    .sb-logo{padding:18px 14px 12px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;font-weight:700;font-size:.9rem}
-    .sb-logo span{color:var(--accent)} .sb-logo small{font-size:.65rem;font-weight:400;color:var(--muted);display:block}
+    .sb-logo{padding:16px 14px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center}
+    .sb-logo .sb-brand-logo{height:26px;width:auto;border-radius:4px;display:block}
+    .sb-brand-light{display:block}
+    .sb-brand-dark{display:none}
+    @media (prefers-color-scheme:dark){
+      .sb-brand-light{display:none}
+      .sb-brand-dark{display:block}
+    }
     .sb-sec{padding:12px 10px 4px;font-size:.64rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
     .prof-item{display:flex;align-items:center;gap:8px;padding:8px 12px;margin:2px 8px;border-radius:8px;cursor:pointer;transition:background .12s;font-size:.86rem}
     .prof-item:hover{background:var(--surface2)} .prof-item.active{background:rgba(41,171,226,.12);color:var(--accent)}
+    @media (prefers-color-scheme:light){.prof-item.active{background:rgba(26,144,200,.1);color:var(--accent)}}
     .prof-item .dot{width:7px;height:7px;border-radius:50%;background:var(--muted);flex-shrink:0}
     .prof-item.active .dot{background:var(--accent)} .prof-item>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .copy-url-btn{opacity:0;width:22px;height:22px;border-radius:5px;border:none;background:transparent;color:var(--muted);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:opacity .12s,color .12s;flex-shrink:0;padding:0;line-height:1}
@@ -74,6 +96,7 @@
     .ico-btn{width:28px;height:28px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:color .12s,border-color .12s;flex-shrink:0}
     .ico-btn:hover{color:var(--fg);border-color:rgba(255,255,255,.18)} .ico-btn:disabled{opacity:.3;cursor:default}
     .ico-btn.del:hover{color:var(--danger);border-color:var(--danger)}
+    @media (prefers-color-scheme:light){.ico-btn:hover{border-color:rgba(0,0,0,.2)}}
 
     /* ── Socials ── */
     .soc-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -84,13 +107,17 @@
     .btn{display:inline-flex;align-items:center;gap:7px;padding:9px 18px;border-radius:9px;font-size:.86rem;font-weight:600;cursor:pointer;transition:opacity .12s,transform .1s;border:none;font-family:inherit}
     .btn:active{transform:scale(.98)} .btn:disabled{opacity:.4;cursor:not-allowed}
     .btn-primary{background:var(--accent);color:#fff} .btn-primary:hover{opacity:.88}
-    .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--fg)} .btn-ghost:hover{border-color:rgba(255,255,255,.2)}
+    .btn-ghost{background:transparent;border:1px solid var(--border);color:var(--fg)} .btn-ghost:hover{border-color:var(--accent)}
     .btn-danger{background:rgba(224,82,82,.1);border:1px solid rgba(224,82,82,.22);color:var(--danger)} .btn-danger:hover{background:rgba(224,82,82,.18)}
+    @media (prefers-color-scheme:light){
+      .btn-ghost:hover{border-color:var(--accent)}
+      .btn-danger{background:rgba(220,38,38,.08);border-color:rgba(220,38,38,.2)}
+    }
     .actions{display:flex;align-items:center;gap:10px;padding-top:22px;border-top:1px solid var(--border);margin-top:22px}
     .actions .sp{flex:1}
 
     /* ── Toast ── */
-    #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 20px;font-size:.86rem;transition:transform .3s;z-index:999;white-space:nowrap}
+    #toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:11px 20px;font-size:.86rem;transition:transform .3s;z-index:999;white-space:nowrap;box-shadow:var(--shadow)}
     #toast.show{transform:translateX(-50%) translateY(0)} #toast.success{border-color:var(--success);color:var(--success)} #toast.error{border-color:var(--danger);color:var(--danger)}
 
     /* ── Spinner ── */
@@ -99,7 +126,7 @@
     /* ── Confirm overlay ── */
     #overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);z-index:100;align-items:center;justify-content:center}
     #overlay.show{display:flex}
-    .confirm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:340px;text-align:center}
+    .confirm{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:32px;max-width:340px;text-align:center;box-shadow:var(--shadow)}
     .confirm h3{margin-bottom:8px} .confirm p{color:var(--muted);font-size:.86rem;margin-bottom:22px}
     .confirm-acts{display:flex;gap:10px;justify-content:center}
 
@@ -115,18 +142,9 @@
 <div id="screen-setup" class="screen active">
   <div class="setup-card">
     <div class="brand">
-      <svg viewBox="0 0 72 72" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
-        <rect x="6" y="6" width="28" height="5" fill="#fff"/><rect x="6" y="6" width="5" height="28" fill="#fff"/>
-        <rect x="6" y="29" width="20" height="5" fill="#fff"/><rect x="20" y="18" width="14" height="5" fill="#fff"/>
-        <rect x="29" y="6" width="5" height="17" fill="#fff"/>
-        <rect x="6" y="40" width="20" height="5" fill="#29ABE2"/><rect x="6" y="40" width="5" height="10" fill="#29ABE2"/>
-        <rect x="6" y="50" width="20" height="5" fill="#29ABE2"/><rect x="21" y="55" width="5" height="11" fill="#29ABE2"/>
-        <rect x="6" y="61" width="20" height="5" fill="#29ABE2"/>
-        <rect x="38" y="40" width="5" height="26" fill="#fff"/><rect x="43" y="40" width="11" height="5" fill="#fff"/>
-        <rect x="49" y="40" width="5" height="11" fill="#fff"/><rect x="54" y="40" width="12" height="5" fill="#fff"/>
-        <rect x="61" y="40" width="5" height="26" fill="#fff"/>
-      </svg>
-      <div><h1>GRUPO<span>DOIS</span>M</h1><small>Admin — Gerenciador de Links</small></div>
+      <img src="/assets/movvacrm-logo.png" alt="MovvaCRM" class="brand-logo brand-logo-light"/>
+      <img src="/assets/movvacrm-logo-dark.png" alt="MovvaCRM" class="brand-logo brand-logo-dark"/>
+      <span class="brand-sub">Gerenciador de Links</span>
     </div>
     <div style="margin-bottom:16px">
       <label>GitHub Personal Access Token</label>
@@ -144,18 +162,8 @@
 <div id="screen-app" class="screen">
   <aside class="sidebar">
     <div class="sb-logo">
-      <svg viewBox="0 0 72 72" width="26" height="26" xmlns="http://www.w3.org/2000/svg">
-        <rect x="6" y="6" width="28" height="5" fill="#fff"/><rect x="6" y="6" width="5" height="28" fill="#fff"/>
-        <rect x="6" y="29" width="20" height="5" fill="#fff"/><rect x="20" y="18" width="14" height="5" fill="#fff"/>
-        <rect x="29" y="6" width="5" height="17" fill="#fff"/>
-        <rect x="6" y="40" width="20" height="5" fill="#29ABE2"/><rect x="6" y="40" width="5" height="10" fill="#29ABE2"/>
-        <rect x="6" y="50" width="20" height="5" fill="#29ABE2"/><rect x="21" y="55" width="5" height="11" fill="#29ABE2"/>
-        <rect x="6" y="61" width="20" height="5" fill="#29ABE2"/>
-        <rect x="38" y="40" width="5" height="26" fill="#fff"/><rect x="43" y="40" width="11" height="5" fill="#fff"/>
-        <rect x="49" y="40" width="5" height="11" fill="#fff"/><rect x="54" y="40" width="12" height="5" fill="#fff"/>
-        <rect x="61" y="40" width="5" height="26" fill="#fff"/>
-      </svg>
-      <div><div>GRUPO<span>DOIS</span>M</div><small>Admin Links</small></div>
+      <img src="/assets/movvacrm-logo.png" alt="MovvaCRM" class="sb-brand-logo sb-brand-light"/>
+      <img src="/assets/movvacrm-logo-dark.png" alt="MovvaCRM" class="sb-brand-logo sb-brand-dark"/>
     </div>
     <div style="padding:8px"><div class="sb-new" onclick="newProfile()"><span>+</span> Novo Perfil</div></div>
     <div class="sb-sec">Perfis</div>
