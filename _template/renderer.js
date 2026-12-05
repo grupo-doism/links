@@ -40,8 +40,10 @@ function render(profile, links, socials) {
       var img = document.createElement('img');
       img.src = profile.avatar; img.alt = profile.name + profile.nameSuffix;
       avatarEl.appendChild(img);
-    } else {
+    } else if (!profile.showLogo) {
       avatarEl.innerHTML = '<span class="initials">'+profile.initials+'</span>';
+    } else {
+      if (ringEl) ringEl.style.display = 'none';
     }
   }
 
