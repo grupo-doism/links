@@ -308,8 +308,8 @@ async function openProfile(name) {
   } else {
     isImported = true;
     cfg = {
-      profile: { title: isRoot?'Grupo DOISM — Links':'Novo Perfil', name:'GRUPO', nameBlue:'DOIS', nameSuffix:'M',
-        bio:'', footer:'© 2026 Grupo DOISM', showLogo:true, initials:'GD', avatar:null, bgImage:null, bgColor:null },
+      profile: { title: isRoot?'Grupo DOISM — Links':'Novo Perfil',
+        bio:'', footer:'© 2026 Grupo DOISM', showLogo:false, initials:'GD', avatar:null, bgImage:null, bgColor:null },
       links: [], socials: []
     };
   }
@@ -326,8 +326,8 @@ function newProfile() {
   document.getElementById('v-welcome').style.display = 'none';
   document.getElementById('v-editor').style.display = 'block';
   renderEditor(false, {
-    profile: { title:'Novo Perfil', name:'GRUPO', nameBlue:'DOIS', nameSuffix:'M', bio:'',
-      footer:'© 2026 Grupo DOISM', showLogo:true, initials:'GD', avatar:null, bgImage:null, bgColor:null },
+    profile: { title:'Novo Perfil', bio:'',
+      footer:'© 2026 Grupo DOISM', showLogo:false, initials:'GD', avatar:null, bgImage:null, bgColor:null },
     links:[], socials:[]
   }, true);
 }
@@ -362,16 +362,11 @@ function renderEditor(isRoot, cfg, isNew=false, isImported=false) {
     ${folderBlock}
     <div class="fsec"><h3>Identidade</h3>
       <div class="frow"><div>
-        <label>Título da aba do browser</label>
+        <label>Título</label>
         <input type="text" id="f-title" value="${esc(p.title)}"/>
       </div></div>
-      <div class="frow three">
-        <div><label>Nome (branco)</label><input type="text" id="f-name" value="${esc(p.name)}" placeholder="GRUPO"/></div>
-        <div><label>Nome (azul)</label><input type="text" id="f-blue" value="${esc(p.nameBlue)}" placeholder="DOIS"/></div>
-        <div><label>Sufixo</label><input type="text" id="f-suffix" value="${esc(p.nameSuffix)}" placeholder="M"/></div>
-      </div>
       <div class="frow full"><div>
-        <label>Bio (use &lt;br&gt; para quebrar linha)</label>
+        <label>Descrição (opcional)</label>
         <textarea id="f-bio">${esc(p.bio||'')}</textarea>
       </div></div>
       <div class="frow full"><div>
@@ -384,7 +379,7 @@ function renderEditor(isRoot, cfg, isNew=false, isImported=false) {
         <div class="img-field">
           <div class="img-prev" id="av-prev">${p.avatar?`<img src="${esc(p.avatar)}"/>`:'📷'}</div>
           <div class="img-ctrl">
-            <input type="url" id="f-avatar" value="${esc(p.avatar||'')}" placeholder="https://… ou vazio para o logo"/>
+            <input type="url" id="f-avatar" value="${esc(p.avatar||'')}" placeholder="https://… ou vazio para iniciais"/>
             <label class="upload-lbl" for="av-up">📁 Enviar foto</label>
             <input type="file" id="av-up" accept="image/*" style="display:none" onchange="uploadImg(this,'f-avatar','av-prev')"/>
           </div>
@@ -549,13 +544,10 @@ async function publish() {
     const bgcTxt = document.getElementById('f-bgc-txt')?.value.trim();
     const cfg = {
       profile: {
-        title:      document.getElementById('f-title').value,
-        name:       document.getElementById('f-name').value,
-        nameBlue:   document.getElementById('f-blue').value,
-        nameSuffix: document.getElementById('f-suffix').value,
-        bio:        document.getElementById('f-bio').value,
-        footer:     document.getElementById('f-footer').value,
-        showLogo: true, initials: 'GD',
+        title:   document.getElementById('f-title').value,
+        bio:     document.getElementById('f-bio').value,
+        footer:  document.getElementById('f-footer').value,
+        showLogo: false, initials: 'GD',
         avatar:  document.getElementById('f-avatar').value.trim() || null,
         bgImage: document.getElementById('f-bg').value.trim() || null,
         bgColor: bgcTxt || null

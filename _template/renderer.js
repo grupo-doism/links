@@ -48,10 +48,19 @@ function render(profile, links, socials) {
   }
 
   var nameEl = document.getElementById('profile-name');
-  if (nameEl) nameEl.innerHTML = profile.name + '<span style="color:var(--accent)">'+profile.nameBlue+'</span>'+profile.nameSuffix;
+  if (nameEl) {
+    if (profile.name) {
+      nameEl.innerHTML = profile.name + '<span style="color:var(--accent)">'+profile.nameBlue+'</span>'+profile.nameSuffix;
+    } else {
+      nameEl.textContent = profile.title || '';
+    }
+  }
 
   var bioEl = document.getElementById('profile-bio');
-  if (bioEl) bioEl.innerHTML = profile.bio;
+  if (bioEl) {
+    if (profile.bio) { bioEl.innerHTML = profile.bio; }
+    else { bioEl.style.display = 'none'; }
+  }
 
   var footerEl = document.getElementById('footer');
   if (footerEl) footerEl.textContent = profile.footer;
