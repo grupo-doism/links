@@ -1,0 +1,43 @@
+{
+  "profile": {
+    "title": "4º Convenção de Franqueados Minimart 24hrs",
+    "name": "GRUPO",
+    "nameBlue": "DOIS",
+    "nameSuffix": "M",
+    "bio": "",
+    "footer": "© 2026 Grupo DOISM",
+    "showLogo": true,
+    "initials": "GD",
+    "avatar": "https://grupodoism-links.vercel.app/assets/images/cracha-1796450023629.png",
+    "bgImage": null,
+    "bgColor": null
+  },
+  "links": [],
+  "socials": [
+    {
+      "label": "instagram",
+      "url": "https://www.instagram.com/minimart24hrs/",
+      "icon": "instagram"
+    },
+    {
+      "label": "youtube",
+      "url": "https://www.youtube.com/@Minimart24hrs/featured",
+      "icon": "youtube"
+    },
+    {
+      "label": "linkedin",
+      "url": "https://www.linkedin.com/company/71915084/admin/dashboard/",
+      "icon": "linkedin"
+    },
+    {
+      "label": "tiktok",
+      "url": "https://www.tiktok.com/@minimart.24hrs?is_from_webapp=1&sender_device=pc",
+      "icon": "tiktok"
+    },
+    {
+      "label": "facebook",
+      "url": "https://www.facebook.com/minimart24hrs/",
+      "icon": "facebook"
+    }
+  ]
+}
