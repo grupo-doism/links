@@ -7,41 +7,63 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet"/>
   <script>
     const PROFILE = {
-      title:      "2M — Crachá Digital",
-      name:       "GRUPO",
-      nameBlue:   "DOIS",
-      nameSuffix: "M",
-      bio:        "Olá! Escaneie para acessar<br>meus contatos e redes.",
-      footer:     "© 2026 Grupo DOISM",
-      showLogo:   true,
-      initials:   "2M"
-    };
-
-    const LINKS = [
-      { id:"whatsapp", label:"WhatsApp",          url:"https://wa.me/5511999999999",             icon:"💬", color:"#25d366" },
-      { id:"email",    label:"E-mail",             url:"mailto:contato@grupodoism.com.br",        icon:"✉️", color:"#29ABE2" },
-      { id:"site",     label:"Site",               url:"https://grupodoism.com.br",               icon:"🌐", color:"#5b8ff9" },
-      { id:"linkedin", label:"LinkedIn",           url:"https://linkedin.com/company/grupodoism", icon:"💼", color:"#0a66c2" }
-    ];
-
+    "title": "4º Convenção de Franqueados Minimart 24hrs",
+    "name": "GRUPO",
+    "nameBlue": "DOIS",
+    "nameSuffix": "M",
+    "bio": "",
+    "footer": "© 2026 Grupo DOISM",
+    "showLogo": true,
+    "initials": "GD",
+    "avatar": "https://grupodoism-links.vercel.app/assets/images/cracha-1796450023629.png",
+    "bgImage": null,
+    "bgColor": null
+};
+    const LINKS   = [];
     const SOCIALS = [
-      { label:"Instagram", url:"https://instagram.com/grupodoism",        icon:"instagram" },
-      { label:"LinkedIn",  url:"https://linkedin.com/company/grupodoism", icon:"linkedin"  },
-      { label:"WhatsApp",  url:"https://wa.me/5511999999999",             icon:"whatsapp"  }
-    ];
+    {
+        "label": "instagram",
+        "url": "https://www.instagram.com/minimart24hrs/",
+        "icon": "instagram"
+    },
+    {
+        "label": "youtube",
+        "url": "https://www.youtube.com/@Minimart24hrs/featured",
+        "icon": "youtube"
+    },
+    {
+        "label": "linkedin",
+        "url": "https://www.linkedin.com/company/71915084/admin/dashboard/",
+        "icon": "linkedin"
+    },
+    {
+        "label": "tiktok",
+        "url": "https://www.tiktok.com/@minimart.24hrs?is_from_webapp=1&sender_device=pc",
+        "icon": "tiktok"
+    },
+    {
+        "label": "facebook",
+        "url": "https://www.facebook.com/minimart24hrs/",
+        "icon": "facebook"
+    }
+];
   </script>
   <style>
     :root { --bg:#0f0f0f; --surface:#1a1a1a; --border:rgba(255,255,255,.08); --fg:#f5f5f5; --muted:#808080; --accent:#29ABE2; --radius:14px; }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-    body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:52px max(16px,env(safe-area-inset-left,0px)) 72px;position:relative}
-    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 35% at 50% 0%,rgba(41,171,226,.13) 0%,transparent 65%);pointer-events:none}
+    body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--fg);min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:52px max(16px,env(safe-area-inset-left,0px)) 72px;position:relative;background-size:cover;background-position:center;background-attachment:fixed}
+    body::before{content:'';position:fixed;inset:0;background:radial-gradient(ellipse 60% 35% at 50% 0%,rgba(41,171,226,.13) 0%,transparent 65%);pointer-events:none;z-index:0}
+    body.has-bg::after{content:'';position:fixed;inset:0;background:rgba(0,0,0,.55);pointer-events:none;z-index:0}
     .page{position:relative;z-index:1;width:100%;max-width:460px}
     .page-logo{display:none;justify-content:center;margin-bottom:36px}
     .page-logo svg{height:60px;width:73px}
     .profile{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:40px}
     .avatar-ring{position:relative;width:108px;height:108px;margin-bottom:20px}
     .avatar-ring::before{content:'';position:absolute;inset:-3px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#1178a8);z-index:0}
+    .avatar-ring.round::before{border-radius:50%}
     .avatar-inner{position:relative;z-index:1;width:100%;height:100%;border-radius:12px;border:3px solid var(--bg);background:#111;display:flex;align-items:center;justify-content:center;overflow:hidden}
+    .avatar-ring.round .avatar-inner{border-radius:50%}
+    .avatar-inner img{width:100%;height:100%;object-fit:cover}
     .initials{font-family:'Syne',sans-serif;font-weight:700;font-size:28px;letter-spacing:-1px;color:var(--accent)}
     .profile-name{font-family:'Syne',sans-serif;font-size:1.7rem;font-weight:800;letter-spacing:-.03em;margin-bottom:8px}
     .profile-bio{font-size:.88rem;color:var(--muted);line-height:1.65;max-width:320px}
@@ -67,11 +89,11 @@
 <main class="page">
   <section class="profile">
     <div id="page-logo"></div>
-    <div class="avatar-ring"><div class="avatar-inner" id="avatar-inner"></div></div>
+    <div class="avatar-ring" id="avatar-ring"><div class="avatar-inner" id="avatar-inner"></div></div>
     <h1 class="profile-name" id="profile-name"></h1>
     <p class="profile-bio" id="profile-bio"></p>
   </section>
-  <p class="section-label">Contatos</p>
+  <p class="section-label">Acesse</p>
   <nav class="links" id="links-container"></nav>
   <div class="socials" id="socials-container"></div>
   <footer id="footer"></footer>
