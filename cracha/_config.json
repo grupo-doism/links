@@ -12,7 +12,29 @@
     "bgImage": null,
     "bgColor": null
   },
-  "links": [],
+  "links": [
+    {
+      "id": "link-1796462295983",
+      "label": "Novo Link",
+      "url": "https://",
+      "icon": "🔗",
+      "color": "#289ae2"
+    },
+    {
+      "id": "link-1796462334909",
+      "label": "Novo Link",
+      "url": "https://",
+      "icon": "🔗",
+      "color": "#29abe2"
+    },
+    {
+      "id": "link-1796462344907",
+      "label": "Novo Link",
+      "url": "https://",
+      "icon": "🔗",
+      "color": "#29abe2"
+    }
+  ],
   "socials": [
     {
       "label": "instagram",
